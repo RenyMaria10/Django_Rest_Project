@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Task</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Task title" required>
+    <textarea name="description" placeholder="Task description"></textarea>
+    <button type="submit">Add Task</button>
+</form>
+
+<hr>
+
+<h2>Your Tasks</h2>
+
+{% for task in tasks %}
+<div class="task-card">
+
+    <h3>{{ task.title }}</h3>
+    <p>{{ task.description }}</p>
+
+    <p>
+        Status:
+        {% if task.completed %}
+            <span class="completed">Completed</span>
+        {% else %}
+            <span class="pending">Pending</span>
+        {% endif %}
+    </p>
+
+    <div class="task-actions">
+        <a href="{% url 'update_task' task.id %}">Edit</a>
+        <a href="{% url 'delete_task' task.id %}">Delete</a>
+    </div>
+
+</div>
+{% empty %}
+<p>No tasks available.</p>
+{% endfor %}
+
+{% endblock %}

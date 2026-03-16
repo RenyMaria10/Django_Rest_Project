@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Update Task</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="title" value="{{ task.title }}">
+    <textarea name="description">{{ task.description }}</textarea>
+
+    <label>
+        <input type="checkbox" name="completed" {% if task.completed %}checked{% endif %}>
+        Completed
+    </label>
+
+    <br><br>
+    <button type="submit">Update</button>
+</form>
+
+{% endblock %}
